@@ -1,234 +1,165 @@
-# Bridge Needs - Social Impact Coordination Platform
+<div align="center">
+  <img src="https://via.placeholder.com/120x120.png?text=B" alt="Bridge Needs Logo" width="120" height="120" />
 
-A comprehensive B2B-B2C-B2G platform for coordinating social impact work across NGOs, government bodies, and community partners with complete transparency and accountability.
+  # Bridge Needs 🌉
+  
+  **Radical Transparency for Civic Infrastructure**
 
-## Key Features
+  [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+  [![Supabase](https://img.shields.io/badge/Supabase-Database-3ecf8e?style=for-the-badge&logo=supabase)](https://supabase.com/)
+  [![Python](https://img.shields.io/badge/FastAPI-ML_Service-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+  [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+  
+  > *A strictly audited, multi-tenant ecosystem synchronizing NGOs, state supervisors, and citizens under a unified, tamper-proof protocol.* <br/>
+  > Built for the **GDG Solutions Challenge**.
 
-- **Data Intake**: NGOs submit socioeconomic data via forms, CSVs, or APIs
-- **ML-Powered Severity Scoring**: Automatic categorization into need bands (Critical → Low)
-- **Guild/Clan System**: NGOs claim and collaborate on tasks with incentive structures
-- **Transparency Dashboard**: Real-time visibility of all work and impact metrics
-- **Third-Party Verification**: Independent audits ensure accountability
-- **Compliance**: DPDP Act compliant, audit trails, right to deletion
-- **Security**: Row-level security, encrypted storage, role-based access control
+</div>
 
-## Tech Stack
+---
 
-- **Frontend**: Next.js 15 + TypeScript + Tailwind CSS + Framer Motion
-- **Backend**: Supabase (PostgreSQL + Auth)
-- **Geolocation**: Mapbox GL
-- **ML**: Python FastAPI microservice for severity scoring
-- **Hosting**: Vercel (frontend) + Railway (backend)
+## 📖 Table of Contents
+- [The Vision](#-the-vision)
+- [Key Features](#-key-features)
+- [Tech Stack Architecture](#-tech-stack-architecture)
+- [Getting Started](#-getting-started)
+- [Severity Scoring Algorithm](#-severity-scoring-algorithm)
+- [Database Schema & Security](#-database-schema--security)
+- [Compliance](#-compliance)
 
-## Quick Start
+---
+
+## 🎯 The Vision
+
+Bridge Needs is a scalable B2B-B2C-B2G platform engineered to eliminate opacity in civic resource allocation. By connecting NGOs, government partners, and community members, we aim to drastically reduce the time from *"Need Detected"* to *"Verified Intervention Completed"* using predictive triage and strict accountability trails.
+
+---
+
+## ✨ Key Features
+
+- **📊 Structured Telemetry:** NGOs submit direct socioeconomic data. Matrices are instantly validated to prevent statistical manipulation.
+- **⚡ Predictive Triage (ML-Powered):** Python microservices deterministically calculate socio-economic severity bands (`CRITICAL` → `NO NEED`), enforcing strict SLA task assignments.
+- **🤝 Cross-Guild Collaboration:** Eliminate redundant interventions. Rival organizations can claim "Partner" status on established tasks, sharing resources transparently.
+- **🛡️ DPDP Act Compliant:** Row-Level Security isolates personally identifiable data. Only aggregated, stripped telemetry reaches the public ledger.
+- **👁️ Public Transparency Dashboard:** Real-time visibility of all verified work and impact metrics for the general public.
+
+---
+
+## 🛠 Tech Stack Architecture
+
+**Frontend Client:**
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS + Bespoke "Minimal Swiss" Design System
+- **Validation:** Zod
+
+**Backend Infrastructure:**
+- **Database:** Supabase (PostgreSQL)
+- **Auth:** Supabase Authentication
+- **Data Access Layer:** Typed Object Repository Pattern (DAL)
+
+**Data Science & Map:**
+- **Microservice:** Python 3.9 + FastAPI
+- **Geolocation:** Mapbox GL
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
-
 - Node.js 18+
-- Python 3.9+ (for ML microservice)
-- Supabase account
-- Mapbox token
+- Python 3.9+
+- [Supabase](https://supabase.com/) Account
+- [Mapbox](https://mapbox.com) Access Token
 
 ### 1. Environment Setup
 
 ```bash
-# Clone and install
+# Clone the repository
 git clone https://github.com/yourusername/bridge-needs.git
 cd bridge-needs
+
+# Install Next.js dependencies
 npm install
 
-# Configure environment
+# Configure environment variables
 cp .env.local.example .env.local
-# Edit .env.local with your Supabase + Mapbox credentials
 ```
+*Populate `.env.local` with your Supabase URL, Anon Key, Service Role Key, and Mapbox tokens.*
 
-### 2. Database Setup (Supabase)
+### 2. Database Initialization
+Go to your Supabase SQL Editor and execute the schema files in order:
+1. `database/migrations/003_bridge_needs_schema.sql`
+2. `database/migrations/004_bridge_needs_rls.sql`
 
-```bash
-# Go to Supabase dashboard:
-# 1. Create new project
-# 2. Go to SQL Editor
-# 3. Paste contents of: database/migrations/001_initial_schema.sql
-# 4. Run: database/migrations/002_rls_policies.sql
-```
+*Enable Email Authentication in the Supabase Dashboard > Authentication > Providers.*
 
-### 3. Run Development Server
-
+### 3. Spin Up the Ecosystem
+Launch the Next.js Frontend:
 ```bash
 npm run dev
-# Navigate to http://localhost:3000
+# Running on http://localhost:3000
 ```
 
-### 4. ML Microservice Setup (Optional for MVP)
-
+Launch the ML Microservice (Secondary Terminal):
 ```bash
-# In separate terminal
 cd ml-service
+python -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
-python main.py
-# Runs on http://localhost:8000
+uvicorn main:app --reload --port 8000
 ```
-
-## Project Structure
-
-```
-bridge-needs/
-├── app/                          # Next.js pages & layouts
-│   ├── api/                      # API routes
-│   ├── auth/                     # Authentication pages
-│   ├── dashboard/                # Public transparency dashboard
-│   ├── submit/                   # Data submission forms
-│   └── tasks/                    # Task board & detail pages
-├── components/                   # Reusable React components
-├── lib/
-│   ├── supabase/                 # Database client
-│   ├── scoring.ts                # ML scoring logic
-│   └── validation.ts             # Zod schemas
-├── types/
-│   └── database.ts               # TypeScript type definitions
-└── database/
-    └── migrations/               # SQL migrations
-```
-
-## API Endpoints
-
-### NGO Management
-- `POST /api/ngo/register` - Register new NGO
-- `GET /api/ngo/{id}` - Get NGO details
-- `PUT /api/ngo/{id}` - Update NGO profile
-
-### Data Submissions
-- `POST /api/submissions/form` - Submit form data
-- `POST /api/submissions/csv` - Bulk CSV upload (TODO)
-- `POST /api/submissions/bulk-api` - API bulk submission (TODO)
-- `GET /api/submissions` - List user submissions
-
-### Tasks (Guild System)
-- `GET /api/tasks` - List all public tasks
-- `POST /api/tasks/create` - Create new task
-- `POST /api/tasks/{id}/claim` - Claim a task
-- `POST /api/tasks/{id}/update-progress` - Update task status
-- `POST /api/tasks/{id}/complete` - Mark as complete
-
-### Verification
-- `POST /api/verifications/{id}/audit` - Auditor verification
-- `GET /api/audit-logs` - View audit trail (admin only)
-
-### Public Data
-- `GET /api/public/dashboard` - Transparency metrics
-- `GET /api/public/map` - Geographic visualization
-
-## Database Schema Highlights
-
-### Core Tables
-- `ngo_organizations` - Verified NGO entities
-- `data_submissions` - Socioeconomic metric submissions
-- `severity_scores` - ML + manual severity assessment
-- `tasks` - Social work items (guild system)
-- `task_collaborators` - Multi-NGO task participation
-- `task_verifications` - Third-party auditor checkpoints
-- `audit_logs` - Compliance audit trail
-- `user_roles` - Role-based access control
-
-### Security Features
-- Row-Level Security (RLS) on all tables
-- Audit triggers on mutations
-- Encrypted storage for sensitive fields
-- DPDP Act compliance tracking
-
-## Severity Scoring Algorithm
-
-```
-severity_score = 
-  (poverty_index × 0.30) +
-  (literacy_gap × 0.20) +
-  (health_access_gap × 0.25) +
-  (employment_gap × 0.15) +
-  (housing_deficit × 0.10) +
-  (water_sanitation_gap × 0.10)
-
-Band Assignment:
-  score >= 0.8  → Critical
-  score >= 0.6  → High
-  score >= 0.4  → Medium
-  score < 0.4   → Low
-```
-
-Weights can be tuned per region/use case.
-
-## Deployment
-
-### Frontend (Vercel)
-```bash
-# Connect GitHub repository to Vercel
-# Auto-deploys on push to main
-vercel env add NEXT_PUBLIC_SUPABASE_URL
-vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY
-vercel env add NEXT_PUBLIC_MAPBOX_TOKEN
-```
-
-### Backend (Railway)
-```bash
-# Deploy Python ML service
-railway add
-railway link
-railway up
-```
-
-### Supabase
-- Already cloud-hosted
-- Just link your project in environment variables
-
-## Compliance & Security
-
-- **DPDP Act**: Data minimization, consent tracking, deletion on request
-- **Right to Information**: Audit logs for all mutations
-- **Audit Trail**: Immutable log of all user actions with timestamps
-- **Role-Based Access**: NGO, Government, Auditor, Admin, Public roles
-- **Data Encryption**: Sensitive fields encrypted at rest (Supabase Storage)
-
-## Testing Checklist (MVP)
-
-- [ ] NGO registration → approval workflow
-- [ ] Form submission → severity auto-score
-- [ ] CSV upload (if time permits)
-- [ ] Task visibility on public board
-- [ ] Task claim & collaboration
-- [ ] Task status progression
-- [ ] Auditor verification
-- [ ] Audit log viewing
-- [ ] Mobile responsiveness
-- [ ] Load testing (100+ submissions)
-
-## Next Steps (Post-MVP)
-
-1. Mobile app (React Native + Expo)
-2. Advanced AI problem detection
-3. Government data integration
-4. Beneficiary feedback system
-5. Smart contract-based incentives
-6. Multi-language support
-7. Offline-first mobile features
-8. Advanced analytics & reporting
-
-## Contributing
-
-- Fork the repository
-- Create feature branch: `git checkout -b feature/your-feature`
-- Commit changes: `git commit -m 'Add feature'`
-- Push and open PR
-
-## Support
-
-For issues, questions, or feature requests:
-- Create an issue on GitHub
-- Email: contact@bridgeneeds.dev
-- Discord: [link]
-
-## License
-
-MIT License - see LICENSE file for details
 
 ---
 
-**Built for GDG Solutions Challenge 2024**
+## 🧮 Severity Scoring Algorithm
+
+Our Python microservice balances telemetry arrays into precise execution bands.
+
+```python
+severity_score = (
+    (poverty_index * 0.30) +
+    (health_access_gap * 0.25) +
+    (literacy_gap * 0.20) +
+    (employment_gap * 0.15) +
+    (housing_deficit * 0.10)
+)
+```
+
+| Score   | Assigned Band | SLA Trigger |
+|---------|--------------|-------------|
+| `>= 0.8`| 🔴 `CRITICAL`  | Immediate Response Required |
+| `>= 0.6`| 🟠 `HIGH`      | Priority Intervention |
+| `>= 0.4`| 🟡 `MEDIUM`    | Scheduled Allocation |
+| `< 0.4` | 🔵 `LOW`       | Monitor |
+
+---
+
+## 🗄️ Database Schema & Security
+
+The platform relies on a normalized PostgreSQL schema shielded by Supabase Row-Level Security (RLS).
+
+### Core Architecture
+- `orgs`: Verified NGO and Government entities.
+- `users`: Authenticated platform delegates linked exclusively to their Orgs.
+- `region_metrics_snapshots`: Tamper-proof telemetry and automated scoring assessments.
+- `tasks`: Publicly auditable work items.
+- `task_org_collaborators`: Multi-org participation mappings.
+- `verifications`: Third-party checkpoint judgements (`VERIFIED` or `DISPUTED`).
+- `audit_logs`: Top-level compliance ledger spanning all mutations.
+
+---
+
+## ⚖️ Compliance
+
+- **DPDP Act (India):** Data minimization standard. Consent tracking is inherently tied to user IDs with absolute right-to-deletion protocols available via API.
+- **Immutable Log:** Every state change emits an `audit_logs` record displaying the Actor ID and targeted Entity.
+- **Granular Auth:** Strict distinction between `NGO_COORD`, `GOV_OFFICER`, and `AUDITOR` permissions managed inherently at the database boundary logic.
+
+---
+
+<div align="center">
+  <br/>
+  <b>Designed & Engineered for GDG Solutions Challenge</b><br/>
+  <br/>
+  <a href="https://github.com/yourusername/bridge-needs/issues">Report Bug</a> · <a href="https://github.com/yourusername/bridge-needs/issues">Request Feature</a>
+</div>
