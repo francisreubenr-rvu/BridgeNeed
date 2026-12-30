@@ -50,13 +50,14 @@ An official can change the rating, with a reason.
 | Part | State |
 |---|---|
 | Scoring | Works, in [TypeScript](lib/scoring.ts) and as a [small Python service](ml-service/main.py) |
+| Website | Doesn't build yet. The styles ask for a class that isn't defined, and a few pages have type errors |
 | Database | Both files load cleanly in PostgreSQL 16, with a log of every change to tasks, needs, scores and checks |
 | Sign-up and dashboards | Blocked. The access rules let nobody create an organisation, and the admin rule on `users` calls itself |
 | Task board | The page asks for a list of tasks that the API doesn't offer yet |
 | Public dashboard | Shows sample numbers, not real ones |
 | Older submission form API | Still written for tables that no longer exist |
 
-Fix the access rules in `004_bridge_needs_rls.sql` first. Everything after sign-up depends on them.
+Fix the styles in `app/globals.css` first, so the pages load. Then fix the access rules in `004_bridge_needs_rls.sql`, because everything after sign-up depends on them.
 
 ## Run it
 
@@ -67,7 +68,7 @@ You need [Node.js](https://nodejs.org) 18 or newer, Python 3.9 or newer, and a f
    ```bash
    git clone https://github.com/francisreubenr-rvu/BridgeNeed.git
    cd BridgeNeed
-   npm install
+   npm install --legacy-peer-deps   # two packages ask for different versions of React
    cp .env.local.example .env.local
    ```
 
@@ -81,7 +82,7 @@ You need [Node.js](https://nodejs.org) 18 or newer, Python 3.9 or newer, and a f
    python main.py        # http://localhost:8000
    ```
 
-5. In a second terminal, start the app:
+5. In a second terminal, start the app. It shows an error until the styles are fixed:
 
    ```bash
    npm run dev           # http://localhost:3000
