@@ -42,11 +42,11 @@ In Supabase dashboard → SQL Editor:
 
 ```bash
 # Copy entire contents of:
-database/migrations/001_initial_schema.sql
+database/migrations/003_bridge_needs_schema.sql
 # Paste into SQL Editor → Run
 
 # Then run:
-database/migrations/002_rls_policies.sql
+database/migrations/004_bridge_needs_rls.sql
 ```
 
 ### 4. Environment Configuration

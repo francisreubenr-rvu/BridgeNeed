@@ -1,165 +1,101 @@
-<div align="center">
-  <img src="https://via.placeholder.com/120x120.png?text=B" alt="Bridge Needs Logo" width="120" height="120" />
+<p align="center">
+  <img src="docs/images/banner.webp" alt="Bridge Needs. Find the need. Show the work. Six measures of an example region add up to a need score of 0.68, rated high." width="100%">
+</p>
 
-  # Bridge Needs 🌉
-  
-  **Radical Transparency for Civic Infrastructure**
+# Bridge Needs
 
-  [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-  [![Supabase](https://img.shields.io/badge/Supabase-Database-3ecf8e?style=for-the-badge&logo=supabase)](https://supabase.com/)
-  [![Python](https://img.shields.io/badge/FastAPI-ML_Service-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
-  [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-  
-  > *A strictly audited, multi-tenant ecosystem synchronizing NGOs, state supervisors, and citizens under a unified, tamper-proof protocol.* <br/>
-  > Built for the **GDG Solutions Challenge**.
+Bridge Needs helps charities and local government see which regions need help most, and lets anyone follow the work done there. It was built for the GDG Solution Challenge.
 
-</div>
+A charity reports six measures for a region. The app turns them into one score. An official approves it, charities join the tasks that follow, and an independent auditor checks the result.
 
----
+> [!WARNING]
+> This is an early prototype and it doesn't run end to end yet. [What works today](#what-works-today) lists what's missing.
 
-## 📖 Table of Contents
-- [The Vision](#-the-vision)
-- [Key Features](#-key-features)
-- [Tech Stack Architecture](#-tech-stack-architecture)
-- [Getting Started](#-getting-started)
-- [Severity Scoring Algorithm](#-severity-scoring-algorithm)
-- [Database Schema & Security](#-database-schema--security)
-- [Compliance](#-compliance)
+## How it works
 
----
-
-## 🎯 The Vision
-
-Bridge Needs is a scalable B2B-B2C-B2G platform engineered to eliminate opacity in civic resource allocation. By connecting NGOs, government partners, and community members, we aim to drastically reduce the time from *"Need Detected"* to *"Verified Intervention Completed"* using predictive triage and strict accountability trails.
-
----
-
-## ✨ Key Features
-
-- **📊 Structured Telemetry:** NGOs submit direct socioeconomic data. Matrices are instantly validated to prevent statistical manipulation.
-- **⚡ Predictive Triage (ML-Powered):** Python microservices deterministically calculate socio-economic severity bands (`CRITICAL` → `NO NEED`), enforcing strict SLA task assignments.
-- **🤝 Cross-Guild Collaboration:** Eliminate redundant interventions. Rival organizations can claim "Partner" status on established tasks, sharing resources transparently.
-- **🛡️ DPDP Act Compliant:** Row-Level Security isolates personally identifiable data. Only aggregated, stripped telemetry reaches the public ledger.
-- **👁️ Public Transparency Dashboard:** Real-time visibility of all verified work and impact metrics for the general public.
-
----
-
-## 🛠 Tech Stack Architecture
-
-**Frontend Client:**
-- **Framework:** Next.js 15 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS + Bespoke "Minimal Swiss" Design System
-- **Validation:** Zod
-
-**Backend Infrastructure:**
-- **Database:** Supabase (PostgreSQL)
-- **Auth:** Supabase Authentication
-- **Data Access Layer:** Typed Object Repository Pattern (DAL)
-
-**Data Science & Map:**
-- **Microservice:** Python 3.9 + FastAPI
-- **Geolocation:** Mapbox GL
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+
-- Python 3.9+
-- [Supabase](https://supabase.com/) Account
-- [Mapbox](https://mapbox.com) Access Token
-
-### 1. Environment Setup
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/bridge-needs.git
-cd bridge-needs
-
-# Install Next.js dependencies
-npm install
-
-# Configure environment variables
-cp .env.local.example .env.local
-```
-*Populate `.env.local` with your Supabase URL, Anon Key, Service Role Key, and Mapbox tokens.*
-
-### 2. Database Initialization
-Go to your Supabase SQL Editor and execute the schema files in order:
-1. `database/migrations/003_bridge_needs_schema.sql`
-2. `database/migrations/004_bridge_needs_rls.sql`
-
-*Enable Email Authentication in the Supabase Dashboard > Authentication > Providers.*
-
-### 3. Spin Up the Ecosystem
-Launch the Next.js Frontend:
-```bash
-npm run dev
-# Running on http://localhost:3000
+```mermaid
+flowchart LR
+  A["A charity reports<br/>six measures"] --> B["The app scores<br/>the need"]
+  B --> C["An official<br/>approves it"]
+  C --> D["Charities join<br/>the task"]
+  D --> E["An auditor checks<br/>the work"]
+  E --> F["Anyone can see it"]
 ```
 
-Launch the ML Microservice (Secondary Terminal):
-```bash
-cd ml-service
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+## The score
+
+It's a weighted sum, so anyone can check it by hand. There's no trained model behind it.
+
+| Measure | Weight |
+|---|---|
+| Poverty | 28% |
+| Gap in health access | 23% |
+| Gap in literacy | 18% |
+| Gap in jobs | 14% |
+| Gap in housing | 9% |
+| Gap in water and sanitation | 8% |
+
+| Score | Rating |
+|---|---|
+| 0.8 and up | Critical |
+| 0.6 to 0.8 | High |
+| 0.4 to 0.6 | Medium |
+| 0.2 to 0.4 | Low |
+| Below 0.2 | No need |
+
+An official can change the rating, with a reason.
+
+## What works today
+
+| Part | State |
+|---|---|
+| Scoring | Works, in [TypeScript](lib/scoring.ts) and as a [small Python service](ml-service/main.py) |
+| Database | Both files load cleanly in PostgreSQL 16, with a log of every change to tasks, needs, scores and checks |
+| Sign-up and dashboards | Blocked. The access rules let nobody create an organisation, and the admin rule on `users` calls itself |
+| Task board | The page asks for a list of tasks that the API doesn't offer yet |
+| Public dashboard | Shows sample numbers, not real ones |
+| Older submission form API | Still written for tables that no longer exist |
+
+Fix the access rules in `004_bridge_needs_rls.sql` first. Everything after sign-up depends on them.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 18 or newer, Python 3.9 or newer, and a free [Supabase](https://supabase.com) project. The map also needs a [Mapbox](https://mapbox.com) token.
+
+1. Get the code:
+
+   ```bash
+   git clone https://github.com/francisreubenr-rvu/BridgeNeed.git
+   cd BridgeNeed
+   npm install
+   cp .env.local.example .env.local
+   ```
+
+2. Put your Supabase and Mapbox details in `.env.local`.
+3. In Supabase's SQL editor, run the two files in `database/migrations`, `003` and then `004`. The first one drops older tables with the same names, so use an empty project.
+4. Start the scoring service:
+
+   ```bash
+   cd ml-service
+   pip install -r requirements.txt
+   python main.py        # http://localhost:8000
+   ```
+
+5. In a second terminal, start the app:
+
+   ```bash
+   npm run dev           # http://localhost:3000
+   ```
+
+## Files
+
+```text
+app/           pages and API routes
+lib/           scoring, checks on input and database access
+database/      the tables and access rules
+ml-service/    the scoring service
+types/         shared types
+docs/          deployment notes and the original sprint plan
 ```
 
----
-
-## 🧮 Severity Scoring Algorithm
-
-Our Python microservice balances telemetry arrays into precise execution bands.
-
-```python
-severity_score = (
-    (poverty_index * 0.30) +
-    (health_access_gap * 0.25) +
-    (literacy_gap * 0.20) +
-    (employment_gap * 0.15) +
-    (housing_deficit * 0.10)
-)
-```
-
-| Score   | Assigned Band | SLA Trigger |
-|---------|--------------|-------------|
-| `>= 0.8`| 🔴 `CRITICAL`  | Immediate Response Required |
-| `>= 0.6`| 🟠 `HIGH`      | Priority Intervention |
-| `>= 0.4`| 🟡 `MEDIUM`    | Scheduled Allocation |
-| `< 0.4` | 🔵 `LOW`       | Monitor |
-
----
-
-## 🗄️ Database Schema & Security
-
-The platform relies on a normalized PostgreSQL schema shielded by Supabase Row-Level Security (RLS).
-
-### Core Architecture
-- `orgs`: Verified NGO and Government entities.
-- `users`: Authenticated platform delegates linked exclusively to their Orgs.
-- `region_metrics_snapshots`: Tamper-proof telemetry and automated scoring assessments.
-- `tasks`: Publicly auditable work items.
-- `task_org_collaborators`: Multi-org participation mappings.
-- `verifications`: Third-party checkpoint judgements (`VERIFIED` or `DISPUTED`).
-- `audit_logs`: Top-level compliance ledger spanning all mutations.
-
----
-
-## ⚖️ Compliance
-
-- **DPDP Act (India):** Data minimization standard. Consent tracking is inherently tied to user IDs with absolute right-to-deletion protocols available via API.
-- **Immutable Log:** Every state change emits an `audit_logs` record displaying the Actor ID and targeted Entity.
-- **Granular Auth:** Strict distinction between `NGO_COORD`, `GOV_OFFICER`, and `AUDITOR` permissions managed inherently at the database boundary logic.
-
----
-
-<div align="center">
-  <br/>
-  <b>Designed & Engineered for GDG Solutions Challenge</b><br/>
-  <br/>
-  <a href="https://github.com/yourusername/bridge-needs/issues">Report Bug</a> · <a href="https://github.com/yourusername/bridge-needs/issues">Request Feature</a>
-</div>
+Built with Next.js, TypeScript, Tailwind CSS, Supabase, FastAPI and Mapbox.
