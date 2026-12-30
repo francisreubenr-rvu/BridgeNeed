@@ -8,6 +8,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Named after the CSS variables in app/globals.css
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        primary: {
+          DEFAULT: 'var(--primary)',
+          foreground: 'var(--primary-foreground)',
+        },
+        surface: {
+          DEFAULT: 'var(--surface)',
+          hover: 'var(--surface-hover)',
+        },
+        border: 'var(--border)',
+        muted: 'var(--muted)',
+        accent: 'var(--accent)',
         cyan: {
           50: '#f0f9fb',
           100: '#e0f2f7',
